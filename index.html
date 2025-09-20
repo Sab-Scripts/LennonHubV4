@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LennonHubV4 - Steal A Brainrot</title>
+  <style>
+    :root{
+      --bg:#070507;
+      --panel:#0f0d10;
+      --gold:#ffd055;
+      --gold-dark:#e6b83a;
+      --muted:#9b8f7f;
+      --green:#2ecc71;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 10% 10%, #1a0f12 0%, var(--bg) 40%, #030203 100%);
+      color:var(--gold);
+      text-align:center;
+      padding:28px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      min-height:100vh;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.8rem;
+      letter-spacing:0.6px;
+      color:var(--gold);
+    }
+
+    .subtitle{
+      margin-top:8px;
+      color:var(--muted);
+      font-size:1rem;
+    }
+
+    .panel{
+      max-width:900px;
+      margin:34px auto 0 auto;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;
+      padding:28px;
+      border:1px solid rgba(255,208,85,0.06);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+
+    .features{
+      display:flex;
+      gap:18px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+
+    .card{
+      background:var(--panel);
+      border-radius:10px;
+      padding:14px 18px;
+      width:200px;
+      border:1px solid rgba(255,208,85,0.06);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    }
+    .card h3{margin:0 0 8px 0;font-size:1.05rem;}
+    .card p{margin:0;color:var(--muted);font-size:0.92rem}
+
+    .status-row{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      margin-top:18px;
+      flex-wrap:wrap;
+    }
+
+    .status-box{
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      border-radius:10px;
+      padding:12px 18px;
+      min-width:150px;
+      border:1px solid rgba(255,208,85,0.06);
+      text-align:center;
+    }
+    .status-title{ color:var(--muted); font-size:0.92rem; }
+    .status-value{ display:flex; justify-content:center; align-items:center; gap:6px; font-weight:700; color:var(--gold); }
+    .dot{
+      width:12px;
+      height:12px;
+      border-radius:50%;
+      background:var(--green);
+      box-shadow: 0 0 8px rgba(46,204,113,0.25);
+      display:inline-block;
+    }
+
+    .cta{
+      display:inline-block;
+      margin-top:26px;
+      text-decoration:none;
+      background: linear-gradient(180deg,var(--gold),var(--gold-dark));
+      color:#000;
+      padding:14px 28px;
+      border-radius:12px;
+      font-weight:700;
+      font-size:1rem;
+      box-shadow: 0 8px 30px rgba(230,184,58,0.18);
+      border: none;
+      transition: transform .14s ease, box-shadow .14s ease;
+    }
+    .cta:hover{ transform: translateY(-3px); box-shadow:0 18px 40px rgba(230,184,58,0.22) }
+
+    footer{
+      margin-top:26px;
+      color:var(--muted);
+      font-size:0.88rem;
+    }
+
+    @media (max-width:720px){
+      .card{width:100%}
+      .status-box{min-width:130px}
+    }
+  </style>
+</head>
+<body>
+
+  <h1>LennonHubV4</h1>
+  <div class="subtitle">Get your key — quick preview. Minimal details and status blocks below.</div>
+
+  <main class="panel">
+    <div class="features">
+      <div class="card">
+        <h3>Invisible</h3>
+        <p>Temporary cloak</p>
+      </div>
+      <div class="card">
+        <h3>Infinite Jump</h3>
+        <p>Extended jumps</p>
+      </div>
+      <div class="card">
+        <h3>Semi Wallhack</h3>
+        <p>Partial visibility</p>
+      </div>
+    </div>
+
+    <div class="status-row">
+      <div class="status-box">
+        <div class="status-title">Script Status</div>
+        <div class="status-value"><span class="dot"></span> Online</div>
+      </div>
+      <div class="status-box">
+        <div class="status-title">Key Server</div>
+        <div class="status-value"><span class="dot"></span> Online</div>
+      </div>
+      <div class="status-box">
+        <div class="status-title">Players</div>
+        <div class="status-value">359</div>
+      </div>
+    </div>
+
+    <a class="cta" href="https://www.roblox.com/share?code=8949cd905d7c974a82c8de0f93b7e68e&type=Server" target="_blank" rel="noopener noreferrer">
+      Get Key
+    </a>
+
+    <footer>
+      Title: LennonHubV4 - Steal A Brainrot
+    </footer>
+  </main>
+
+</body>
+</html>
