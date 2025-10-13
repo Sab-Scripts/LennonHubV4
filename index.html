@@ -1,174 +1,133 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ka">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LennonHubV4 - Steal A Brainrot</title>
+  <title>ყველაზე ყლე ადამიანი</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --bg:#070507;
-      --panel:#0f0d10;
-      --gold:#ffd055;
-      --gold-dark:#e6b83a;
-      --muted:#9b8f7f;
-      --green:#2ecc71;
+    :root {
+      --bg1: #0b0510;
+      --bg2: #1b0f1d;
+      --accent: #8b4bff;
+      --muted: #a08fb2;
     }
-
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family: "Segoe UI", Roboto, Arial, sans-serif;
-      background: radial-gradient(1200px 600px at 10% 10%, #1a0f12 0%, var(--bg) 40%, #030203 100%);
-      color:var(--gold);
-      text-align:center;
-      padding:28px;
-      display:flex;
-      flex-direction:column;
-      justify-content:center;
-      min-height:100vh;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, var(--bg1), var(--bg2));
+      color: #efe8ff;
     }
-
-    h1{
-      margin:0;
-      font-size:1.8rem;
-      letter-spacing:0.6px;
-      color:var(--gold);
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      padding: 40px 50px;
+      text-align: center;
     }
-
-    .subtitle{
-      margin-top:8px;
-      color:var(--muted);
-      font-size:1rem;
+    h1 {
+      color: var(--accent);
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 10px;
     }
-
-    .panel{
-      max-width:900px;
-      margin:34px auto 0 auto;
-      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-      border-radius:14px;
-      padding:28px;
-      border:1px solid rgba(255,208,85,0.06);
-      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    p {
+      color: var(--muted);
+      margin-bottom: 25px;
+      font-size: 16px;
     }
-
-    .features{
-      display:flex;
-      gap:18px;
-      justify-content:center;
-      flex-wrap:wrap;
-      margin-bottom:18px;
-    }
-
-    .card{
-      background:var(--panel);
-      border-radius:10px;
-      padding:14px 18px;
-      width:200px;
-      border:1px solid rgba(255,208,85,0.06);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
-    }
-    .card h3{margin:0 0 8px 0;font-size:1.05rem;}
-    .card p{margin:0;color:var(--muted);font-size:0.92rem}
-
-    .status-row{
-      display:flex;
-      gap:12px;
-      justify-content:center;
-      margin-top:18px;
-      flex-wrap:wrap;
-    }
-
-    .status-box{
-      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
-      border-radius:10px;
-      padding:12px 18px;
-      min-width:150px;
-      border:1px solid rgba(255,208,85,0.06);
-      text-align:center;
-    }
-    .status-title{ color:var(--muted); font-size:0.92rem; }
-    .status-value{ display:flex; justify-content:center; align-items:center; gap:6px; font-weight:700; color:var(--gold); }
-    .dot{
-      width:12px;
-      height:12px;
-      border-radius:50%;
-      background:var(--green);
-      box-shadow: 0 0 8px rgba(46,204,113,0.25);
-      display:inline-block;
-    }
-
-    .cta{
-      display:inline-block;
-      margin-top:26px;
-      text-decoration:none;
-      background: linear-gradient(180deg,var(--gold),var(--gold-dark));
-      color:#000;
-      padding:14px 28px;
-      border-radius:12px;
-      font-weight:700;
-      font-size:1rem;
-      box-shadow: 0 8px 30px rgba(230,184,58,0.18);
+    button {
+      background: linear-gradient(90deg, var(--accent), #6f29ff);
+      color: white;
+      font-weight: 700;
       border: none;
-      transition: transform .14s ease, box-shadow .14s ease;
+      border-radius: 999px;
+      padding: 14px 32px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: 0.2s;
     }
-    .cta:hover{ transform: translateY(-3px); box-shadow:0 18px 40px rgba(230,184,58,0.22) }
-
-    footer{
-      margin-top:26px;
-      color:var(--muted);
-      font-size:0.88rem;
+    button:hover {
+      transform: scale(1.05);
     }
 
-    @media (max-width:720px){
-      .card{width:100%}
-      .status-box{min-width:130px}
+    /* Popup overlay */
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+    }
+    .overlay.active {
+      display: flex;
+    }
+    .overlay img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.6);
+      animation: zoomIn 0.3s ease;
+    }
+    .close-btn {
+      position: absolute;
+      top: 25px;
+      right: 40px;
+      background: transparent;
+      color: white;
+      font-size: 26px;
+      border: none;
+      cursor: pointer;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
     }
   </style>
 </head>
 <body>
+  <div class="card">
+    <h1>ყველაზე ყლე ადამიანი</h1>
+    <p>დააჭირე „ნახვა“-ს რომ იხილო ფოტო</p>
+    <button id="viewBtn">ნახვა</button>
+  </div>
 
-  <h1>LennonHubV4</h1>
-  <div class="subtitle">Get your key — quick preview. Minimal details and status blocks below.</div>
+  <!-- Popup overlay -->
+  <div class="overlay" id="photoOverlay">
+    <button class="close-btn" id="closeBtn">&times;</button>
+    <!-- აქ ჩასვი შენი სურათის ზუსტი სახელი -->
+    <img src="Screenshot 2025-10-11 221312.png" alt="ფოტო">
+  </div>
 
-  <main class="panel">
-    <div class="features">
-      <div class="card">
-        <h3>Invisible</h3>
-        <p>Temporary cloak</p>
-      </div>
-      <div class="card">
-        <h3>Infinite Jump</h3>
-        <p>Extended jumps</p>
-      </div>
-      <div class="card">
-        <h3>Semi Wallhack</h3>
-        <p>Partial visibility</p>
-      </div>
-    </div>
+  <script>
+    const viewBtn = document.getElementById("viewBtn");
+    const overlay = document.getElementById("photoOverlay");
+    const closeBtn = document.getElementById("closeBtn");
 
-    <div class="status-row">
-      <div class="status-box">
-        <div class="status-title">Script Status</div>
-        <div class="status-value"><span class="dot"></span> Online</div>
-      </div>
-      <div class="status-box">
-        <div class="status-title">Key Server</div>
-        <div class="status-value"><span class="dot"></span> Online</div>
-      </div>
-      <div class="status-box">
-        <div class="status-title">Players</div>
-        <div class="status-value">359</div>
-      </div>
-    </div>
+    viewBtn.addEventListener("click", () => {
+      overlay.classList.add("active");
+    });
 
-    <a class="cta" href="https://www.roblox.com/share?code=8949cd905d7c974a82c8de0f93b7e68e&type=Server" target="_blank" rel="noopener noreferrer">
-      Get Key
-    </a>
+    closeBtn.addEventListener("click", () => {
+      overlay.classList.remove("active");
+    });
 
-    <footer>
-      Title: LennonHubV4 - Steal A Brainrot
-    </footer>
-  </main>
-
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) overlay.classList.remove("active");
+    });
+  </script>
 </body>
 </html>
